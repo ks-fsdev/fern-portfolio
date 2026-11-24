@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --shadow-input:
+    0px 2px 3px -1px rgba(0, 0, 0, 0.1), 0px 1px 0px 0px rgba(25, 28, 33, 0.02),
+    0px 0px 0px 1px rgba(25, 28, 33, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@utility default-section {
+  @apply h-screen w-screen;
+}
+
+@layer components {
+  .hero-wrapper {
+    @apply w-full max-w-5xl mx-auto pb-10 md:pb-40 px-6 md:px-0;
+  }
+
+  .hero-content {
+    @apply flex flex-col items-start md:items-center justify-center w-full;
+  }
+
+  .hero-eyebrow {
+    @apply text-left md:text-center text-sm md:text-base text-gray-400 font-semibold tracking-widest uppercase mb-4 w-full;
+  }
+
+  .hero-title {
+    @apply text-left md:text-center text-4xl md:text-6xl lg:text-7xl text-white font-bold tracking-tight mb-6 w-full;
+  }
+
+  .hero-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500;
+  }
+
+  .hero-roles {
+    @apply text-left md:text-center text-base md:text-xl text-gray-300 font-medium flex flex-col md:flex-row items-start md:items-center md:justify-center gap-2 md:gap-4 w-full;
+  }
+
+  .hero-bullet {
+    @apply hidden md:block text-gray-500;
+  }
+
+  .hero-actions {
+    @apply flex flex-col md:flex-row items-start md:items-center gap-4 mt-20 w-full md:w-auto md:justify-center;
+  }
+
+  .btn-primary {
+    @apply w-[80%] md:w-auto px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors text-center cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply w-[80%] md:w-auto px-8 py-3 border border-gray-600 text-white font-semibold rounded-full hover:border-white transition-colors text-center cursor-pointer;
+  }
+
+  /* Timeline Components */
+  .timeline-title {
+    @apply text-lg md:text-xl font-bold text-neutral-800 dark:text-neutral-200 mb-1;
+  }
+
+  .timeline-date {
+    @apply text-xs text-neutral-500 dark:text-neutral-400 mb-4;
+  }
+
+  .timeline-desc {
+    @apply mb-8 text-xs font-normal text-neutral-800 md:text-sm dark:text-neutral-200 leading-relaxed;
+  }
+
+  .timeline-img {
+    @apply h-20 w-full rounded-lg object-cover shadow-[0_0_24px_rgba(34,_42,_53,_0.06),_0_1px_1px_rgba(0,_0,_0,_0.05),_0_0_0_1px_rgba(34,_42,_53,_0.04),_0_0_4px_rgba(34,_42,_53,_0.08),_0_16px_68px_rgba(47,_48,_55,_0.05),_0_1px_0_rgba(255,_255,_255,_0.1)_inset] md:h-44 lg:h-60;
+  }
+
+  /* Contact Section */
+  .contact-wrapper {
+    @apply w-full min-h-screen py-12 md:py-20 px-4 sm:px-8 md:px-20 flex items-center justify-center;
+  }
+
+  .contact-container {
+    @apply max-w-6xl mx-auto w-full flex flex-col lg:flex-row gap-12 lg:gap-16;
+  }
+
+  .contact-info {
+    @apply w-full lg:w-1/2 flex flex-col justify-center;
+  }
+
+  .contact-title {
+    @apply text-4xl md:text-5xl font-bold mb-4 md:mb-6 text-white tracking-tight;
+  }
+
+  .contact-subtitle {
+    @apply text-gray-300 text-sm md:text-base lg:text-lg leading-relaxed mb-8 md:mb-10 max-w-md;
+  }
+
+  .contact-item {
+    @apply flex items-center gap-3 md:gap-4 text-gray-300 hover:text-white transition-colors;
+  }
+
+  .contact-icon-box {
+    @apply p-2.5 md:p-3 bg-white/5 border border-white/10 rounded-lg shrink-0;
+  }
+
+  .contact-text {
+    @apply text-[15px] sm:text-base md:text-lg break-all sm:break-normal;
+  }
+
+  .contact-socials {
+    @apply flex flex-wrap gap-3 md:gap-4 mt-2 md:mt-4;
+  }
+
+  .contact-form-wrapper {
+    @apply w-full lg:w-1/2 flex items-center justify-center;
+  }
+
+  .contact-form-card {
+    @apply shadow-input w-full max-w-md rounded-2xl bg-white/5 p-6 md:p-8 dark:bg-black/40 backdrop-blur-sm border border-transparent dark:border-white/[0.1];
+  }
+
+  .contact-form-title {
+    @apply text-xl md:text-2xl font-semibold text-neutral-800 dark:text-neutral-200 mb-6;
+  }
+
+  .contact-textarea {
+    @apply flex w-full rounded-md border-none bg-gray-50 px-3 py-2 text-sm text-black shadow-input transition duration-300 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-[2px] focus-visible:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-800 dark:text-neutral-300 dark:shadow-[0px_0px_1px_1px_#404040] dark:focus-visible:ring-neutral-600 resize-none;
+  }
+
+  .contact-submit-btn {
+    @apply relative block h-12 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-white dark:text-neutral-300 dark:shadow-[0px_1px_0px_0px_#27272a_inset,0px_-1px_0px_0px_#27272a_inset] hover:-translate-y-1 transition-all duration-300;
+  }
+}
