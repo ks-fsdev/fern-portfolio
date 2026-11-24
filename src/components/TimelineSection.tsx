@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Timeline } from "./ui/timeline";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { useReportReady } from "@/context/PageLoadContext";
 
 // Define the exact shape of your Firebase data
 interface TimelineEntry {
@@ -17,6 +18,7 @@ interface TimelineEntry {
 function TimelineSection() {
   const [timelineData, setTimelineData] = useState<TimelineEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  useReportReady("experience", !loading);
 
   // Hardcoded fallback data so your site never looks empty
   const defaultData: TimelineEntry[] = [

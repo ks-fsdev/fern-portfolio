@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { useReportReady } from "@/context/PageLoadContext";
 
 interface Education {
   degree: string;
@@ -23,6 +24,7 @@ interface AboutData {
 function About() {
   const [data, setData] = useState<AboutData | null>(null);
   const [loading, setLoading] = useState(true);
+  useReportReady("about", !loading);
 
   const defaultSkills = [
     "Next.js",

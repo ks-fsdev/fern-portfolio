@@ -4,6 +4,7 @@ import { WavyBackground } from "./ui/wavy-background";
 import { motion } from "framer-motion";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import { usePageLoad, useReportReady } from "@/context/PageLoadContext";
 import React from "react";
 
 export default function Hero() {
@@ -13,6 +14,8 @@ export default function Hero() {
     roles: ["Full Stack Developer"],
   });
   const [loading, setLoading] = useState(true);
+  useReportReady("hero", !loading);
+  const { revealed } = usePageLoad();
 
   useEffect(() => {
     const fetchHeroData = async () => {
@@ -56,13 +59,12 @@ export default function Hero() {
   const lastWord = titleWords.pop();
   const restOfTitle = titleWords.join(" ");
 
-  if (loading) return null;
 
   return (
     <WavyBackground className="hero-wrapper">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={revealed ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="hero-content">
         <p className="hero-eyebrow">{data.eyebrow}</p>
@@ -84,7 +86,7 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={revealed ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           className="hero-actions">
           <button
