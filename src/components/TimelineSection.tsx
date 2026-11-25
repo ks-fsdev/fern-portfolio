@@ -4,6 +4,8 @@ import { Timeline } from "./ui/timeline";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useReportReady } from "@/context/PageLoadContext";
+import { optimizeCloudinaryUrl } from "@/lib/utils";
+import { VisibleVideo } from "./ui/visible-video";
 
 // Define the exact shape of your Firebase data
 interface TimelineEntry {
@@ -75,20 +77,18 @@ function TimelineSection() {
             item.images.map((imgUrl, imgIdx) => (
               <img
                 key={`img-${imgIdx}`}
-                src={imgUrl}
+                src={optimizeCloudinaryUrl(imgUrl)}
                 alt={`${item.role} snapshot ${imgIdx + 1}`}
+                loading="lazy"
+                decoding="async"
                 className="timeline-img object-cover w-full h-full rounded-lg shadow-lg"
               />
             ))}
           {item.videos &&
             item.videos.map((vidUrl, vidIdx) => (
-              <video
+              <VisibleVideo
                 key={`vid-${vidIdx}`}
-                src={vidUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
+                src={optimizeCloudinaryUrl(vidUrl)}
                 className="timeline-img object-cover w-full h-full rounded-lg shadow-lg"
               />
             ))}

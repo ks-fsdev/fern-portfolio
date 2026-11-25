@@ -4,6 +4,7 @@ import { CardBody, CardContainer, CardItem } from "./ui/3d-card";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useReportReady } from "@/context/PageLoadContext";
+import { optimizeCloudinaryUrl } from "@/lib/utils";
 
 interface Education {
   degree: string;
@@ -114,7 +115,8 @@ function About() {
               <div className="absolute inset-0 bg-gradient-to-tr from-cyan-500/50 to-purple-500/50 opacity-100 lg:opacity-0 lg:group-hover/card:opacity-100 transition-opacity duration-500 mix-blend-overlay rounded-xl z-10 pointer-events-none" />
 
               <img
-                src={displayImage}
+                src={optimizeCloudinaryUrl(displayImage, 800)}
+                decoding="async"
                 className={`h-56 w-full object-cover rounded-xl transition-all duration-500 saturate-150 lg:saturate-[0.5] lg:group-hover/card:saturate-150 group-hover/card:shadow-2xl ${
                   loading ? "animate-pulse bg-zinc-800" : ""
                 }`}
