@@ -97,7 +97,7 @@ export default function ContactTab() {
               value={formData.phoneNumber}
               onChange={handleChange}
               className="p-2 bg-zinc-800 rounded border border-zinc-700 focus:border-cyan-500 outline-none"
-              placeholder="919696777541"
+              placeholder="9190XXXXXXXX"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -107,7 +107,7 @@ export default function ContactTab() {
               value={formData.whatsappNumber}
               onChange={handleChange}
               className="p-2 bg-zinc-800 rounded border border-zinc-700 focus:border-cyan-500 outline-none"
-              placeholder="919696777541"
+              placeholder="9190XXXXXXXX"
             />
           </div>
         </div>
